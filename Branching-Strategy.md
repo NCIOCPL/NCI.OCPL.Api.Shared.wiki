@@ -6,7 +6,8 @@ This repository is for the maintenance of NuGet packages providing functionality
 
 ## Branches
 
-There is no `main` branch. Because there are multiple "current releases." (See [Production](#Production).)
+Because there are multiple "current releases," and in order to avoid confusion with other repositories where `main` is the most recent production code, there is no `main` branch. (See [Production](#Production).)
+
 
 ### Production
 
