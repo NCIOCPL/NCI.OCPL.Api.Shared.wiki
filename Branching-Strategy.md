@@ -2,7 +2,7 @@ Due to the need to potentially maintain multiple "production" versions simultane
 
 ## Justification
 
-This repository is for the maintenance of NuGet packages providing functionality (e.g. dependency injection setup for Elasticsearch, testing tools, logging etc.) common across the suite of digital platform APIs. Some changes to the libraries (e.g. support for Elasticsearch 5.x vs 7.x) will constitute breaking changes and because it's not possible to update all the APIs simultaneously, there is a need to be able to create new releases while still allowing for the possibility of maintenance for older releases.
+This repository is for the maintenance of NuGet packages providing functionality common across the suite of digital platform APIs (e.g. dependency injection setup for Elasticsearch, testing tools, logging etc.). Some changes to the libraries (e.g. support for Elasticsearch 5.x vs 7.x) will constitute breaking changes and because it's not possible to update all the APIs simultaneously, there is a need to be able to create new releases while still allowing for the possibility of maintenance for older releases.
 
 ## Branches
 
