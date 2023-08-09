@@ -2,7 +2,7 @@
 
 In order to consume these packages, you must configure the .Net SDK to retrieve NuGet packages from GitHub.
 
-**NOTE:** We are presently using [version 3.1 of the .Net Core SDK](https://dotnet.microsoft.com/download/dotnet/3.1). This is subject to change.
+**NOTE:** We are presently using [version 6.0 of the .Net Core SDK](https://dotnet.microsoft.com/download/dotnet/6.0). This is subject to change.
 
 1. On GitHub, create a [Personal Access Token](https://github.com/settings/tokens/) with a descriptive name such as "Retrieve NuGet Packages."
 2. Assign the token the `packages:read` scope and save it.
