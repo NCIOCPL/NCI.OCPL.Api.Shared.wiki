@@ -27,4 +27,6 @@ Integration tests are run via the `integration-test-harness` project in `<projec
    dotnet pack --configuration Release --output out src/NCI.OCPL.Api.Common.Testing
    ```
 1. This will create two package files, e.g. `NCI.OCPL.Api.Common.3.0.0-beta.nupkg` and `NCI.OCPL.Api.Common.Testing.3.0.0-beta.nupkg`
-1. The packages may either be [used locally](https://learn.microsoft.com/en-us/nuget/hosting-packages/local-feeds) or published to GitHub via 
+1. Publish the package to GitHub via `dotnet nuget push out/*.nupkg`
+   - If you have multiple nuget sources enabled (run `dotnet nuget list source`), you will need to the `--source source_name` option.
+   - Alternatively, the packages may be [used locally](https://learn.microsoft.com/en-us/nuget/hosting-packages/local-feeds).
