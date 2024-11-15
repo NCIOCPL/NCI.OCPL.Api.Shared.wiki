@@ -6,10 +6,30 @@
 ## Steps
 
 1. Get the commit hash from the tip revision of the release branch.
-1. Go to an empty directory somewhere on your local computer
-1. `git clone https://github.com/NCIOCPL/NCI.OCPL.Api.Shared`
-1. `cd NCI.OCPL.Api.Shared`
-1. `hub release create -t <COMMIT_HASH> -m "<VERSION> Release" <VERSION>
+2. Go to an empty directory somewhere on your local computer
+3. `git clone https://github.com/NCIOCPL/NCI.OCPL.Api.Shared`
+4. `cd NCI.OCPL.Api.Shared`
+5. `hub release create -t <COMMIT_HASH> -m "<VERSION> Release" <VERSION>
    - Where <COMMIT_HASH> is the hash from step 1, and <VERSION> is the same as the release tag (e.g. v1.1.0)
-1. Merge commit to the version branch
+6. Merge commit to the version branch (e.g. `v2.x`):
+   1. `git checkout <VERSION_BRANCH>`
+   2. `git merge --no-ff <COMMIT_HASH> -m 'Release <VERSION>'`
+   3. `git push`
+      ```
+      # example
+      git checkout v2.x
+      git merge --no-ff f0d96b7313c739a1ee4aa138a6a6dcc2780a4d59 -m 'Release 2.1.2'
+      git push
+      ```
+7. Merge commit to `develop`:
+   1. `git checkout <VERSION_BRANCH>`
+   2. `git merge --no-ff <COMMIT_HASH> -m 'Release <VERSION>'`
+   3. `git push`
+      ```
+      # example
+      git checkout develop
+      git merge --no-ff f0d96b7313c739a1ee4aa138a6a6dcc2780a4d59 -m 'Merge release 2.1.2 to develop'
+      git push
+      ```
+
   
