@@ -9,7 +9,7 @@
 2. Go to an empty directory somewhere on your local computer
 3. `git clone https://github.com/NCIOCPL/NCI.OCPL.Api.Shared`
 4. `cd NCI.OCPL.Api.Shared`
-5. `hub release create -t <COMMIT_HASH> -m "<VERSION> Release" <VERSION>
+5. `hub release create -t <COMMIT_HASH> -m "<VERSION> Release" <VERSION>`
    - Where <COMMIT_HASH> is the hash from step 1, and <VERSION> is the same as the release tag (e.g. v1.1.0)
 6. Merge commit to the version branch (e.g. `v2.x`):
    1. `git checkout <VERSION_BRANCH>`
