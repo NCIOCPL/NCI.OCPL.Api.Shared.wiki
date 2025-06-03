@@ -1,3 +1,21 @@
 All Web APIs share a common Elasticsearch installation.
 
 The APIs use the latest v7.x release. [Support for v7.x ends January 15, 2026](https://www.elastic.co/support/eol).
+
+Install Elasticsearch on the dev tier.  Multiple versions can co-exist on the same server as long as they use different port numbers.
+
+## Update the NuGet packages
+
+The APIs share the `NCI.OCPL.Api.Common` and `NCI.OCPL.Api.Common.Testing` nuget packages.  The APIs access Elasticsearch via `NCI.OCPL.Api.Common`.
+
+1. If necessary, update the `NEST` and `NEST.JsonNetSerializer` nuget dependencies in the `NCI.OCPL.Api.Common` and `NCI.OCPL.Api.Common.Testing` projects (this repository) to reflect the new Elasticsearch version.
+  - In general, the nuget packages will work with any server version having the same major version number.  (e.g. the `v7.9.x` nuget packages will work with the 7.17.x` server.)
+  - Older nuget packages will, of course, not be able to access new capabilities in newer server versions.
+2. Update the shared code.
+   - Breaking changes due to the new Elasticsearch version.
+   - Elasticsearch version in `integration-tests/docker-nciocpl-api-common
+/docker-compose.yml`
+   - Elasticsearch version in `.github/workflows/workflow.yml` (build for the nuget packages).
+   - Elasticsearch version in `.github/workflows/common-api-ci.yml` (shared build for the APIs).
+3. [Publish a **BETA** version](https://github.com/NCIOCPL/NCI.OCPL.Api.Shared/wiki/Building-the-code#beta-nuget-package) of the Nuget packages.
+
