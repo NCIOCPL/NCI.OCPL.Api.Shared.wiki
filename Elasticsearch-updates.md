@@ -2,9 +2,15 @@ All Web APIs share a common Elasticsearch installation.
 
 The APIs use the latest v7.x release. [Support for v7.x ends January 15, 2026](https://www.elastic.co/support/eol).
 
-Install Elasticsearch on the dev tier.  Multiple versions can co-exist on the same server as long as they use different port numbers.
+The high-level steps are:
+1. Install Elasticsearch on the dev tier.  Multiple versions can co-exist on the same server as long as they use different port numbers.
+2. Update the NuGet packages.
+3. Perform integration testing of the updated NuGet packages with one or more APIs.
+4. Build and publish the finalized NuGet packages.
+5. Build the release versions of the APIs
+6. Deploy the new Elasticsearch and API versions up the tiers.
 
-## Update the NuGet packages
+## Updating the NuGet packages
 
 The APIs share the `NCI.OCPL.Api.Common` and `NCI.OCPL.Api.Common.Testing` nuget packages.  The APIs access Elasticsearch via `NCI.OCPL.Api.Common`.
 
