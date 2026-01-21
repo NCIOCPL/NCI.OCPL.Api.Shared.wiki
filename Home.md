@@ -11,3 +11,24 @@ In order to consume these packages, you must configure the .Net SDK to retrieve 
     ```bash
     dotnet nuget add source https://nuget.pkg.github.com/nciocpl/index.json --name github --username <YOUR_GITHUB_USERNAME> --password <THE_TOKEN_VALUE> --store-password-in-clear-text
     ```
+
+## Working locally
+
+To create a local pre-release build of the packages for testing in local API builds, you'll need to first configure a local nuget repository.  The easiest way to do this is with the file system.
+
+1. `mkdir ~/mynugetsource`
+2. `dotnet nuget add source ~/mynugetsource --name mynuget`
+
+The local repository may be disabled or re-enabled with the commands:
+- `dotnet nuget disable source mynuget`
+- `dotnet nuget enable source mynuget`
+
+### Publish to your local nuget repository
+
+Optionally, add `--configuration release` or `--configuration debug` to the `build` and `pack` steps.  The `dotnet` command will default to `debug`.
+
+1. `dotnet build`
+2. `dotnet pack src/NCI.OCPL.Api.Common`
+3. `dotnet pack src/NCI.OCPL.Api.Common.Testing`
+4. `dotnet nuget push $(find . -name '*.nupkg')  --source mynuget`
+
