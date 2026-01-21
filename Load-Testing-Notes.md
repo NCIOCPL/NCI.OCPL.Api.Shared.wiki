@@ -6,6 +6,8 @@ To change which environment the tests run against, change the `host` entry in `c
 
 Execute the tests via the `run.sh` script.  This will run the tests in a headless mode via a Docker container.  Aside from Docker, no other software needs to be installed.
 
+Check for leaking sockets by running `sudo lsof -u elasticsearch -a -i tcp`.  During a load test, the number of open sockets should remain low, and fairly constant.
+
 # Configuration
 
 To edit the larger test configuration, you must first install JMeter locally via `brew install jmeter`.  You will also need OpenJDK, installed via `brew install openjdk'.
