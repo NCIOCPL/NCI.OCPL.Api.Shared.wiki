@@ -1,8 +1,12 @@
 Load testing is performed via [Apache JMeter](https://jmeter.apache.org/). Configuration files and Docker files may be found in the project's `tools/load-test-webapis` directory.
 
-# Configuration
+# Running a load test
 
 To change which environment the tests run against, change the `host` entry in `config/config.properties`.
+
+Execute the tests via the `run.sh` script.  This will run the tests in a headless mode via a Docker container.  Aside from Docker, no other software needs to be installed.
+
+# Configuration
 
 To edit the larger test configuration, you must first install JMeter locally via `brew install jmeter`.  You will also need OpenJDK, installed via `brew install openjdk'.
 
