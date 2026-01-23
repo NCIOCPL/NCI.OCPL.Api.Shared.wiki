@@ -7,6 +7,10 @@ Unit tests may be run via `dotnet test`.
 
 Integration tests are run via the `integration-test-harness` project in `<project_root>/test/integration-test-harness`, however, this includes `NCI.OCPL.Api.Common` as project, not as a nuget package.
 
+# Release Build
+
+See the [Release Process](Release-Process) for detailed steps for building nuget packages for to be consumed by the APIs.
+
 # Beta Nuget Package
 
 1. Set up access to the GitHub Nuget repository:
