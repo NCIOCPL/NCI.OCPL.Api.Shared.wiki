@@ -5,6 +5,9 @@
 
 ## Steps
 
+> [!IMPORTANT]
+> Before starting this process, be certain the version number has been incremented in both `NCI.OCPL.Api.Common.csproj` and `NCI.OCPL.Api.Common.Testing.csproj`,  If the version number is not incremented, the build will fail.
+
 1. Get the commit hash from the tip revision of the release branch.
 2. Go to an empty directory somewhere on your local computer
 3. `git clone https://github.com/NCIOCPL/NCI.OCPL.Api.Shared`
