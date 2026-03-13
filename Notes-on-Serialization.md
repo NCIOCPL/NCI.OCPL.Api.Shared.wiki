@@ -15,6 +15,7 @@ In the case of the Glossary and Drug Dictionary APIs, the output can be polymorp
 
 So, serialization has to get "fancy."
 
+
 ## Converting from `snake_case`.
 
 By default, when deserializing, .NET uses expects keys in the JSON to exactly match the property names.
@@ -25,45 +26,14 @@ The solution to this is to pass a [`SourceSerializerFactory` function](https://e
 
 This is done via `NciElasticsearchClientSettingsFactory::Create()` in the `NCI.OCPL.Api.Common` project.  (A corresponding `TestingElasticsearchClientSettingsFactory` class is provided in `NCI.OCPL.Api.Common.Testing` for use in tests.)
 
+**Note:** `JsonPropertyName` overrides naming policies and therefore cannot be used for name overrides as it would affect both directions.
 
 
----
+## Other Deserialization
+
+Most other deserialization use cases are handled via custom [`JsonConverter<T>`](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.serialization.jsonconverter-1?view=net-8.0) implementations.
 
 
-For backwards compatibility, property names in the `relatedResources` and `media` arrays are presented to the end user with `PascalCase`.  For related resources, the property naming policy is overridden in `RelatedResourceJsonConverter::Write()`.  For media objects, it is overridden in `MediaJsonConverter::Write()`.  Both overrides are accomplished by removing the provided naming policy and letting .NET fall back to `PascalCase`.  (For whatever reason, the .NET framework does not provide an explicit native PascalCase policy.)
-
-Example:
-```json
-    "relatedResources": [
-        {
-            "Type": "External",
-            "Url": "https://www.cancer.gov/types/breast",
-            "Text": "Breast Cancer"
-        }
-    ],
-    "media": [
-        {
-            "Type": "Image",
-            "ImageSources": [
-                {
-                    "Size": "original",
-                    "Src": "https://nci-media-dev.cancer.gov/pdq/media/images/415520.jpg"
-                },
-                {
-                    "Size": "571",
-                    "Src": "https://nci-media-dev.cancer.gov/pdq/media/images/415520-571.jpg"
-                },
-                {
-                    "Size": "750",
-                    "Src": "https://nci-media-dev.cancer.gov/pdq/media/images/415520-750.jpg"
-                }
-            ],
-            "Ref": "CDR0000415520",
-            "Alt": "Drawing of female breast anatomy showing the lymph nodes, nipple, areola, chest wall, ribs, muscle, fatty tissue, lobe, ducts, and lobules.",
-            "Caption": "Anatomy of the female breast. The nipple and areola are shown on the outside of the breast. The lymph nodes, lobes, lobules, ducts, and other parts of the inside of the breast are also shown."
-        }
-    ]
-```
 
 ### Additional Information
 
