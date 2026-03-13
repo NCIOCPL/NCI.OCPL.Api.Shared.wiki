@@ -21,17 +21,14 @@ By default, when deserializing, .NET uses expects keys in the JSON to exactly ma
 
 Our convention for storing data in Elasticsearch is to use `snake_case`.
 
-The solution to this is to pass a `SourceSerializerFactory` function when creating the `ElasticsearchClientSettings`.  This is done via `NciElasticsearchClientSettingsFactory::Create()` in the `NCI.OCPL.Api.Common` project.
+The solution to this is to pass a [`SourceSerializerFactory` function](https://elastic.github.io/elasticsearch-net/8.19.16/api/Elastic.Clients.Elasticsearch.ElasticsearchClientSettings.SourceSerializerFactory.html) when creating the `ElasticsearchClientSettings`.  The key is that this allows us to set the serializer's [`JsonSerializerOptions::PropertyNamingPolicy`](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.jsonnamingpolicy?view=net-8.0).
 
-
+This is done via `NciElasticsearchClientSettingsFactory::Create()` in the `NCI.OCPL.Api.Common` project.  (A corresponding `TestingElasticsearchClientSettingsFactory` class is provided in `NCI.OCPL.Api.Common.Testing` for use in tests.)
 
 
 
 ---
 
-`PascalCase` when performing JSON serialization. WebApis change this to `camelCase`. So, we need to get fancy.
-
-Property names are stored in the Elasticsearch database using `snake_case` naming conventions.  The `NCI.OCPL.Api.Common` package accommodates this by overriding the serializer's property naming policy when creating the `ElasticsearchClient` instance.  (For unit tests, the `NCI.OCPL.Api.Common.Testing` package creates the `NciElasticsearchClientSettingsFactory` which provides the same functionality.)
 
 For backwards compatibility, property names in the `relatedResources` and `media` arrays are presented to the end user with `PascalCase`.  For related resources, the property naming policy is overridden in `RelatedResourceJsonConverter::Write()`.  For media objects, it is overridden in `MediaJsonConverter::Write()`.  Both overrides are accomplished by removing the provided naming policy and letting .NET fall back to `PascalCase`.  (For whatever reason, the .NET framework does not provide an explicit native PascalCase policy.)
 
