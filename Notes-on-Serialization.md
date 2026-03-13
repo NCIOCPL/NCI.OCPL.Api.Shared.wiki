@@ -1,3 +1,6 @@
+
+**WIP:** This will all go into effect after the [Elasticsearch 8 update](https://github.com/NCIOCPL/NCI.OCPL.Api.Shared/issues/96)
+
 ## Overview
 
 Different naming conventions are used as data moves from Elasticsearch database to the Web API front end.
@@ -10,13 +13,17 @@ In the Sitewide Search example, the page description is retrieved from Elasticse
 
 In the case of the Glossary and Drug Dictionary APIs, the output can be polymorphic. ([Items in the `GlossaryTerm::Media` array may be either `Image` or `Video` objects](https://github.com/NCIOCPL/glossary-api/wiki/Glossary). Drug Dictionary results are an array of [`IDrugResource` objects, which are individually either `DrugAlias` or `DrugTerm` objects.](https://github.com/NCIOCPL/drug-dictionary-api/wiki/Drug-Dictionary-Object-Relationships))
 
-So, our serialization has to get "fancy."
+So, serialization has to get "fancy."
 
-## Deserializing from Elasticsearch.
+## Converting from `snake_case`.
 
 By default, when deserializing, .NET uses expects keys in the JSON to exactly match the property names.
 
 Our convention for storing data in Elasticsearch is to use `snake_case`.
+
+The solution to this is to pass a `SourceSerializerFactory` function when creating the `ElasticsearchClientSettings`.  This is done via `NciElasticsearchClientSettingsFactory::Create()` in the `NCI.OCPL.Api.Common` project.
+
+
 
 
 
